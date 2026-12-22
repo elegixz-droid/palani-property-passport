@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2A20">
+<title>78 Cents · Kanakkampatti, Palani · Property Passport</title>
+<meta name="description" content="Property Passport for 78 cents of land at Kanakkampatti, Dindigul Road, Palani. Every fact shows its source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   NILAM DESIGN SYSTEM · tokens
+   ========================================================= */
+:root{
+  --forest-950:#0A1F18; --forest-900:#0E2A20; --forest-800:#143829; --forest-700:#1B4D3A; --forest-500:#2F7A5B; --forest-100:#E4EFE9;
+  --sand-50:#FBF8F2; --sand-100:#F4EEE3; --sand-200:#EBE2D2; --sand-300:#DDD1BC;
+  --gold-600:#9C7230; --gold-500:#B98A3E; --gold-100:#F5EBD9;
+  --ink-900:#15201B; --ink-700:#33413A; --ink-600:#4F5D56; --ink-400:#85918A; --white:#fff;
+  --ok:#1F7A4D; --ok-bg:#E3F2EA; --seller:#8F6210; --seller-bg:#FBF0D9; --pend:#A64B33; --pend-bg:#F8E7E1;
+  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-body:"Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --f-tamil:"Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(14,42,32,.06), 0 4px 14px rgba(14,42,32,.06);
+  --sh-2:0 2px 6px rgba(14,42,32,.08), 0 18px 40px rgba(14,42,32,.12);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --demobar:44px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand-50);color:var(--ink-900);font:400 16px/1.55 var(--f-body);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--forest-700)}
+.ta{font-family:var(--f-tamil)}
+.label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-400)}
+.serif{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+
+/* ---------- status badges ---------- */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:var(--r-pill);padding:3px 10px 3px 8px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok);background:var(--ok-bg)} .st.seller{color:var(--seller);background:var(--seller-bg)} .st.pend{color:var(--pend);background:var(--pend-bg)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-pill);padding:14px 22px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s var(--ease),background .2s,box-shadow .2s;min-height:48px}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--forest-700);color:#fff;box-shadow:0 6px 16px rgba(27,77,58,.28)}
+.btn-primary:hover{background:var(--forest-800)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn-line{background:#fff;color:var(--forest-700);border:1.5px solid var(--sand-300)}
+.btn-line:hover{border-color:var(--forest-500)}
+.btn-gold{background:var(--gold-500);color:#fff}
+.btn-sm{padding:9px 14px;min-height:38px;font-size:14px}
+.ico{width:18px;height:18px;flex:none}
+
+/* =========================================================
+   DEMO BAR (view switch)
+   ========================================================= */
+.demobar{position:sticky;top:0;z-index:60;height:var(--demobar);background:var(--forest-950);color:#cfe1d7;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;font-size:12.5px}
+.demobar b{color:#fff;font-weight:600}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:var(--r-pill);padding:3px}
+.seg button{border:0;background:transparent;color:#cfe1d7;border-radius:var(--r-pill);padding:6px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--forest-900)}
+.demobar .tag{display:none}
+@media(min-width:720px){.demobar .tag{display:inline}}
+
+/* =========================================================
+   BUYER VIEW
+   ========================================================= */
+.topbar{position:absolute;left:0;right:0;top:var(--demobar);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.brand .t1{font-weight:700;font-size:14px;line-height:1.1}
+.brand .t2{font-size:11px;opacity:.8;letter-spacing:.08em;text-transform:uppercase}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,31,24,.35);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--forest-900);display:flex;flex-direction:column}
+.hero-mapwrap{position:relative;height:clamp(300px,46svh,420px);overflow:hidden}
+.hero-map{position:absolute;inset:0;width:100%;height:100%}
+.hero-mapwrap::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,31,24,.55) 0%,rgba(10,31,24,0) 26%,rgba(10,31,24,0) 70%,var(--forest-900) 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;padding:4px 20px 92px;width:100%;max-width:1160px;margin:0 auto}
+.pp-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(185,138,62,.18);border:1px solid rgba(232,200,140,.55);color:#F3DDB0;border-radius:var(--r-pill);padding:6px 12px 6px 8px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.pp-chip .seal{width:20px;height:20px;border-radius:50%;background:var(--gold-500);display:grid;place-items:center}
+.hero h1{font-family:var(--f-display);font-weight:600;font-size:clamp(32px,8.4vw,60px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 8px;max-width:16ch}
+.hero .sub{font-size:16px;color:#d6e6dd;margin:0}
+.hero .sub .ta{display:block;font-size:15px;color:#b9d2c5;margin-top:2px}
+.hero .dir{position:absolute;right:12px;top:31%;z-index:3;font-size:12px;font-weight:600;color:#fff;background:rgba(10,31,24,.6);border:1px solid rgba(255,210,90,.6);border-radius:var(--r-pill);padding:6px 12px;backdrop-filter:blur(6px)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.2);opacity:0}}
+.roadDraw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.8s .6s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.credit{position:absolute;left:10px;bottom:6px;z-index:3;font-size:10px;color:rgba(255,255,255,.6)}
+.hero-film{display:none}
+
+/* key facts card overlapping hero */
+.keycard{position:relative;z-index:5;margin:-64px 16px 0;background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.kf .k{font-size:12px;color:var(--ink-400);font-weight:500}
+.kf .v{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.kf .s{font-size:12.5px;color:var(--ink-600)}
+.kf .v.muted{font-size:16px;color:var(--pend);font-weight:600}
+.keycard .cta{grid-column:1/-1;display:flex;gap:10px}
+.keycard .cta .btn{flex:1;padding:12px 10px;font-size:15px;white-space:nowrap}
+
+/* readiness */
+.ready{margin:16px 16px 0;background:var(--forest-900);color:#e6f0eb;border-radius:var(--r-lg);padding:16px 18px;display:flex;gap:16px;align-items:center}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;background:conic-gradient(var(--gold-500) calc(var(--p)*1%),rgba(255,255,255,.12) 0);display:grid;place-items:center}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--forest-900);display:grid;place-items:center;font-weight:700;font-size:15px}
+.ready h3{margin:0;font-size:15px;font-weight:600;color:#fff}
+.ready p{margin:2px 0 0;font-size:13px;color:#a9c4b7}
+.ready button{margin-top:6px;background:none;border:0;color:#F3DDB0;font-weight:600;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* section nav */
+.secnav{position:sticky;top:var(--demobar);z-index:30;background:rgba(251,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--sand-200);margin-top:22px}
+.secnav .in{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:1160px;margin:0 auto}
+.secnav .in::-webkit-scrollbar{display:none}
+.secnav a{flex:none;text-decoration:none;color:var(--ink-600);font-size:14px;font-weight:600;padding:8px 14px;border-radius:var(--r-pill)}
+.secnav a.on{background:var(--forest-700);color:#fff}
+
+/* layout */
+.layout{max-width:1160px;margin:0 auto;padding:0 16px}
+.main > section{padding:34px 0 8px;scroll-margin-top:110px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-h h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.015em;margin:4px 0 0}
+.sec-h p{margin:6px 0 0;color:var(--ink-600);font-size:15px}
+.card{background:#fff;border:1px solid var(--sand-200);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* facts list */
+.facts{padding:4px 0}
+.fact{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 18px;border-top:1px solid var(--sand-200);align-items:center}
+.fact:first-child{border-top:0}
+.fact .fl{font-size:13px;color:var(--ink-400);font-weight:500}
+.fact .fv{font-size:16px;font-weight:600;grid-column:1}
+.fact .fv.wait{color:var(--ink-400);font-weight:500}
+.fact .fs{font-size:12px;color:var(--ink-400);grid-column:1}
+.fact .side{grid-row:1/span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.askbtn{border:1px solid var(--sand-300);background:var(--sand-50);color:var(--forest-700);font-size:12.5px;font-weight:600;border-radius:var(--r-pill);padding:5px 11px}
+.askbtn.done{background:var(--forest-100);border-color:transparent}
+
+.pendbox{margin-top:12px;padding:18px;background:linear-gradient(180deg,#fff,var(--sand-50))}
+.pendbox .ph{display:flex;gap:12px;align-items:flex-start}
+.pendbox .num{width:40px;height:40px;border-radius:12px;background:var(--pend-bg);color:var(--pend);display:grid;place-items:center;font-weight:700;flex:none}
+.pendbox b{display:block;font-size:16px}
+.pendbox .ph span{font-size:13.5px;color:var(--ink-600)}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pchip{border:1px dashed var(--sand-300);background:#fff;border-radius:var(--r-pill);padding:8px 12px;font-size:13.5px;font-weight:500;color:var(--ink-700);display:inline-flex;gap:6px;align-items:center}
+.pchip::after{content:"Ask";font-size:11.5px;font-weight:700;color:var(--forest-700)}
+.pchip.done{border-style:solid;border-color:transparent;background:var(--forest-100)}
+.pchip.done::after{content:"Asked ✓"}
+.nearbox{padding:16px 18px}
+.nearbox .nl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nearbox .nl span{background:var(--sand-100);border-radius:var(--r-pill);padding:6px 12px;font-size:13.5px;color:var(--ink-700)}
+/* converter */
+.conv{margin-top:14px;padding:18px}
+.conv .row{display:flex;align-items:center;gap:10px}
+.conv input{width:110px;border:1.5px solid var(--sand-300);border-radius:var(--r-sm);padding:10px 12px;font-size:18px;font-weight:700;background:var(--sand-50)}
+.units{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.unit{background:var(--sand-50);border-radius:var(--r-md);padding:12px}
+.unit b{display:block;font-size:19px}
+.unit span{font-size:12px;color:var(--ink-400)}
+
+/* photo shot list */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.shot{aspect-ratio:4/3;border-radius:var(--r-md);border:1.5px dashed var(--sand-300);background:repeating-linear-gradient(135deg,var(--sand-100) 0 12px,var(--sand-50) 12px 24px);display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.shot b{font-size:14px}
+.shot span{font-size:12px;color:var(--ink-400)}
+
+/* map */
+.mapbox{position:relative;height:440px;border-radius:var(--r-lg);overflow:hidden;background:#1b2a22;touch-action:none;cursor:grab;box-shadow:var(--sh-1)}
+.mapbox.drag{cursor:grabbing}
+.mapstage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mapstage img{width:1200px;height:750px;max-width:none;user-select:none;-webkit-user-drag:none}
+.mapstage svg{position:absolute;inset:0}
+.mlbl{font:600 18px var(--f-body);fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:4px;stroke-linejoin:round}
+.pin{cursor:pointer}
+.mapui{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mapui button{width:40px;height:40px;border-radius:12px;border:0;background:#fff;box-shadow:var(--sh-1);font-size:20px;font-weight:600;color:var(--ink-700)}
+.layers{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;max-width:70%}
+.layers button{border:0;border-radius:var(--r-pill);padding:7px 12px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.92);color:var(--ink-700);box-shadow:var(--sh-1)}
+.layers button[aria-pressed=false]{background:rgba(10,31,24,.65);color:#d6e6dd}
+.mapnote{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;background:rgba(10,31,24,.85);color:#e6f0eb;border-radius:var(--r-md);padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center;backdrop-filter:blur(6px)}
+.mapnote b{color:#F3DDB0}
+.pinpop{position:absolute;z-index:4;transform:translate(-50%,calc(-100% - 18px));background:#fff;border-radius:12px;box-shadow:var(--sh-2);padding:10px 12px;font-size:13px;min-width:180px;pointer-events:none;opacity:0;transition:opacity .2s}
+.pinpop.show{opacity:1}
+.pinpop b{display:block;font-size:14px}
+.mapcredit{position:absolute;right:8px;bottom:-22px;font-size:11px;color:var(--ink-400)}
+.near{margin-top:30px}
+.near .fact .fv{font-size:15px}
+.filmcard{margin-top:14px;display:flex;gap:14px;align-items:center;padding:12px;cursor:pointer;text-align:left;width:100%}
+.filmcard .th{width:74px;height:110px;border-radius:12px;flex:none;background:#0E2A20 center/cover;position:relative;overflow:hidden}
+.filmcard .th::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;background:rgba(0,0,0,.25)}
+.filmcard b{display:block;font-size:16px}
+.filmcard span{font-size:13px;color:var(--ink-600)}
+
+/* checks (documents) */
+.checks{counter-reset:c}
+.check{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;padding:16px 18px;border-top:1px solid var(--sand-200)}
+.check:first-child{border-top:0}
+.check .n{counter-increment:c;width:32px;height:32px;border-radius:50%;background:var(--sand-100);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink-600);grid-row:1/span 3}
+.check .n::before{content:counter(c)}
+.check h4{margin:0;font-size:15.5px;font-weight:600}
+.check p{margin:2px 0 0;font-size:13.5px;color:var(--ink-600)}
+.check .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.check .meta a{font-size:13px;font-weight:600;text-decoration:none}
+.safe{margin-top:14px;padding:18px;background:var(--forest-900);color:#dce9e2;border:0}
+.safe h3{margin:0 0 8px;color:#fff;font-size:17px}
+.safe ul{margin:0;padding-left:18px;font-size:14px}
+.safe li{margin:6px 0}
+.safe li b{color:#F3DDB0}
+
+/* calculators */
+.calc{padding:18px}
+.fld{margin-bottom:14px}
+.fld label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--ink-700);margin-bottom:6px}
+.fld label span{color:var(--ink-400);font-weight:500}
+.inp{width:100%;border:1.5px solid var(--sand-300);border-radius:var(--r-sm);padding:12px 14px;font-size:16px;background:var(--sand-50);transition:border-color .2s}
+.inp:focus{border-color:var(--forest-500);outline:none;background:#fff}
+.inp-pre{position:relative}
+.inp-pre::before{content:"₹";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-400);font-weight:600}
+.inp-pre .inp{padding-left:30px}
+input[type=range]{width:100%;accent-color:var(--forest-700)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{margin-top:6px;border-radius:var(--r-md);background:var(--sand-50);padding:14px 16px}
+.rl{display:flex;justify-content:space-between;padding:6px 0;font-size:14.5px;color:var(--ink-700)}
+.rl b{font-weight:600;color:var(--ink-900)}
+.rl.total{border-top:1px solid var(--sand-300);margin-top:6px;padding-top:12px;font-size:16px}
+.rl.total b{font-size:22px;color:var(--forest-700)}
+.hint{font-size:12.5px;color:var(--ink-400);margin:10px 0 0}
+details.more{margin-top:12px;border-top:1px solid var(--sand-200);padding-top:10px}
+details.more summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--forest-700);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" +"}
+details.more[open] summary::after{content:" –"}
+.plots{display:flex;flex-wrap:wrap;gap:3px;margin-top:12px}
+.plots i{width:14px;height:14px;border-radius:3px;background:var(--forest-500);opacity:0;transform:scale(.4);animation:pop .3s var(--ease) forwards}
+.plots i.road{background:var(--sand-300)}
+@keyframes pop{to{opacity:1;transform:none}}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--sand-200);padding:0 18px}
+.faq details:first-child{border-top:0}
+.faq summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--ink-400);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .ans{padding:0 0 16px;font-size:14.5px;color:var(--ink-700)}
+
+/* booking */
+.book{padding:20px;overflow:hidden}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--sand-200);transition:background .3s}
+.steps i.on{background:var(--forest-700)}
+.step{display:none;animation:fade .35s var(--ease)}
+.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.step h3{margin:0 0 4px;font-size:19px}
+.step .q{color:var(--ink-600);font-size:14px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--sand-300);background:#fff;border-radius:var(--r-pill);padding:10px 16px;font-weight:600;font-size:14.5px;transition:all .15s}
+.chip[aria-pressed=true]{background:var(--forest-700);border-color:var(--forest-700);color:#fff}
+.stepnav{display:flex;gap:10px;margin-top:20px}
+.stepnav .btn{flex:1}
+.done-box{text-align:center;padding:10px 4px}
+.done-box .tick{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+.code{display:inline-block;font-family:ui-monospace,Menlo,monospace;background:var(--sand-100);padding:4px 10px;border-radius:8px;font-weight:700}
+.next{text-align:left;margin:18px 0 0;padding:0;list-style:none}
+.next li{display:flex;gap:12px;padding:8px 0;font-size:14px;color:var(--ink-700)}
+.next li span{width:24px;height:24px;border-radius:50%;background:var(--forest-100);color:var(--forest-700);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+
+/* promoter */
+.promo{display:flex;gap:14px;align-items:center;padding:18px}
+.avatar{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--forest-700),var(--forest-500));color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-size:22px;flex:none}
+.promo b{display:block;font-size:16px}
+.promo span{font-size:13px;color:var(--ink-600)}
+
+/* summary aside (desktop) */
+.aside{display:none}
+.sumcard{padding:20px}
+.sumcard .price{font-size:13px;color:var(--ink-400)}
+.sumcard .pv{font-size:24px;font-weight:700;margin:2px 0 4px}
+.sumcard .pv.muted{font-size:18px;color:var(--pend)}
+.sumcard .btn{width:100%;margin-top:10px}
+.sumcard ul{list-style:none;padding:0;margin:14px 0 0;font-size:13.5px;color:var(--ink-600)}
+.sumcard li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--sand-200)}
+
+footer.ft{margin-top:40px;padding:28px 20px 120px;background:var(--forest-950);color:#9fb8ab;font-size:13px}
+footer.ft .wrap{padding:0}
+footer.ft b{color:#fff}
+
+/* mobile action bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--sand-200);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .35s var(--ease)}
+.mbar.show{transform:none}
+.mbar .p{flex:1;min-width:0}
+.mbar .p small{display:block;font-size:11.5px;color:var(--ink-400)}
+.mbar .p b{font-size:15px;color:var(--pend)}
+
+/* sheet + toast */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(10,31,24,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:#fff;border-radius:22px 22px 0 0;max-height:88svh;overflow:auto;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s var(--ease)}
+.sheet.show{transform:none}
+.sheet .grab{width:42px;height:5px;border-radius:5px;background:var(--sand-300);margin:4px auto 14px}
+.sheet h3{font-family:var(--f-display);font-weight:600;font-size:24px;margin:0 0 6px}
+.lvl{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--sand-200)}
+.lvl p{margin:2px 0 0;font-size:14px;color:var(--ink-600)}
+.toast{position:fixed;left:50%;bottom:90px;z-index:90;transform:translate(-50%,20px);background:var(--forest-950);color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;max-width:min(92vw,440px);opacity:0;pointer-events:none;transition:all .3s var(--ease);box-shadow:var(--sh-2)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.filmmodal video{width:100%;max-height:72svh;border-radius:16px;background:#000;margin:0 auto}
+
+/* =========================================================
+   PROMOTER VIEW (dashboard)
+   ========================================================= */
+#promoter{background:var(--sand-50);min-height:100svh}
+.dhead{background:var(--forest-900);color:#fff;padding:22px 0 70px}
+.dhead .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dhead h1{font-family:var(--f-display);font-weight:600;font-size:30px;margin:4px 0 0;line-height:1.1}
+.dhead p{margin:4px 0 0;color:#a9c4b7;font-size:14px}
+.sample{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-500);color:#fff;border-radius:6px;padding:3px 8px}
+.dbody{margin-top:-52px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{padding:14px 16px}
+.kpi.real{grid-column:1/-1;background:var(--forest-100);border-color:transparent}
+.kpi .k{font-size:12px;color:var(--ink-400);font-weight:500}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.kpi .s{font-size:11.5px;color:var(--ink-400)}
+.kpi.real .s{color:var(--ok);font-weight:600}
+.dgrid{display:grid;gap:14px;margin-top:14px}
+.panel{padding:18px}
+.panel h3{margin:0 0 2px;font-size:17px}
+.panel .ps{margin:0 0 14px;font-size:13px;color:var(--ink-400)}
+.funnel .fr{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}
+.funnel .bar{height:26px;border-radius:8px;background:var(--sand-100);overflow:hidden}
+.funnel .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--forest-700),var(--forest-500));border-radius:8px;transition:width 1s var(--ease)}
+.funnel .fr b{text-align:right}
+.lead{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:14px 0;border-top:1px solid var(--sand-200)}
+.lead:first-of-type{border-top:0}
+.lead .nm{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lead .dt{font-size:13px;color:var(--ink-600)}
+.lead .qq{font-size:12.5px;color:var(--ink-400)}
+.heat{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+.heat.hot{background:#FBE3D9;color:#A3401F}.heat.warm{background:var(--seller-bg);color:var(--seller)}.heat.cold{background:var(--sand-100);color:var(--ink-600)}
+.newtag{font-size:11px;font-weight:700;background:var(--ok);color:#fff;border-radius:6px;padding:2px 7px;animation:blink 1.6s ease 3}
+@keyframes blink{50%{opacity:.35}}
+.lead select{border:1px solid var(--sand-300);border-radius:8px;padding:6px 8px;font-size:13px;background:#fff}
+.lead .acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.qbars .qr{margin:10px 0}
+.qbars .qr div{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}
+.qbars .bar{height:8px;border-radius:6px;background:var(--sand-100);overflow:hidden}
+.qbars .bar i{display:block;height:100%;background:var(--gold-500);border-radius:6px;transition:width .6s var(--ease)}
+.insight{margin-top:12px;background:var(--gold-100);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#5d4316}
+.todo li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--sand-200);font-size:14px}
+.todo li:first-child{border-top:0}
+.todo input{width:18px;height:18px;accent-color:var(--forest-700);margin-top:2px}
+.todo ul{list-style:none;margin:0;padding:0}
+.listing{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--sand-200);font-size:14px}
+.listing:first-of-type{border-top:0}
+.listing small{display:block;color:var(--ink-400);font-size:12px}
+.minibar{width:90px;height:6px;border-radius:6px;background:var(--sand-100);overflow:hidden;margin-top:6px}
+.minibar i{display:block;height:100%;background:var(--gold-500)}
+
+/* owner report (print) */
+.report{font-size:14px}
+.report .rh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--forest-700);padding-bottom:10px;margin-bottom:12px}
+.report table{width:100%;border-collapse:collapse;margin:10px 0}
+.report td{padding:8px 4px;border-bottom:1px solid var(--sand-200)}
+.report td:last-child{text-align:right;font-weight:700}
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+@media(min-width:960px){
+  .topbar{padding:18px 32px}
+  .hero-mapwrap{height:440px}
+  .hero-copy{padding:0 32px 120px}
+  .hero .dir{right:calc(max(32px,(100vw - 1160px)/2 + 32px) + 290px)}
+  .hero-film{display:block;position:absolute;z-index:4;right:max(32px,calc((100vw - 1160px)/2 + 32px));bottom:118px;width:252px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);border:6px solid rgba(255,255,255,.12);background:#000}
+  .hero-film video{width:100%;height:100%;object-fit:cover}
+  .hero-film span{position:absolute;left:12px;top:12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(10,31,24,.7);color:#F3DDB0;padding:4px 8px;border-radius:6px}
+  .keycard{max-width:1096px;margin:-84px auto 0;grid-template-columns:repeat(4,1fr) auto;align-items:center;padding:22px 26px}
+  .keycard .cta{grid-column:auto}
+  .keycard .cta .btn{flex:none}
+  .ready{display:none}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;padding:0 32px}
+  .aside{display:block;padding-top:34px}
+  .aside .stick{position:sticky;top:120px;display:grid;gap:14px}
+  .aside .ready{display:flex;margin:0}
+  .units{grid-template-columns:repeat(4,1fr)}
+  .shots{grid-template-columns:repeat(4,1fr)}
+  .mapbox{height:520px}
+  .mbar{display:none}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .kpi.real{grid-column:auto}
+  .dgrid{grid-template-columns:1.25fr 1fr}
+  .dgrid .wide{grid-column:1/-1}
+  .secnav .in{padding:10px 32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.roadDraw{stroke-dashoffset:0}}
+@media print{
+  body *{visibility:hidden}
+  #reportPrint,#reportPrint *{visibility:visible}
+  #reportPrint{position:absolute;left:0;top:0;width:100%;padding:24px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<!-- ================= DEMO BAR ================= -->
+<div class="demobar" role="region" aria-label="Demo controls">
+  <span><b>Property Passport</b> <span class="tag">· sample demo</span></span>
+  <div class="seg" role="group" aria-label="Switch view">
+    <button id="vBuyer" aria-pressed="true">Buyer view</button>
+    <button id="vPromo" aria-pressed="false">Promoter view</button>
+  </div>
+</div>
+
+<!-- ================= BUYER VIEW ================= -->
+<div id="buyer">
+  <div class="topbar">
+    <a class="brand" href="#top" aria-label="Nilam">
+      <span class="mark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+      <span><span class="t1">Nilam</span><br><span class="t2">Property Passport</span></span>
+    </a>
+    <button class="iconbtn" id="shareBtn" aria-label="Share this property">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </button>
+  </div>
+
+  <section class="hero" id="top" aria-label="Property overview">
+    <div class="hero-mapwrap">
+      <svg class="hero-map" id="heroMap" viewBox="150 300 400 300" preserveAspectRatio="none" aria-hidden="true">
+        <image href="assets/area-sat.jpg" x="0" y="0" width="1200" height="750"/>
+        <path class="road roadDraw" pathLength="1" fill="none" stroke="#FFD25A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        <g class="hp"><circle cx="246" cy="524.5" r="6" fill="#FF7A59" class="pulse"/><circle cx="246" cy="524.5" r="6" fill="#FF7A59" stroke="#fff" stroke-width="2.5"/><text class="mlbl hl" x="258" y="530">Murugan Temple</text></g>
+        <g class="hp"><circle cx="201.8" cy="428.8" r="6" fill="#3DDC97" stroke="#fff" stroke-width="2.5"/><text class="mlbl hl" x="212" y="454">Bus stand</text></g>
+        <g class="hp"><circle cx="259.7" cy="359.5" r="6" fill="#7CC4FF" stroke="#fff" stroke-width="2.5"/><text class="mlbl hl" x="271" y="364">Railway station</text></g>
+      </svg>
+      <span class="dir">Dindigul Rd → Kanakkampatti</span>
+      <span class="credit">Imagery: Esri, Maxar, Earthstar · © OpenStreetMap</span>
+    </div>
+    <div class="hero-copy">
+      <span class="pp-chip"><span class="seal"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span>Passport NP-0078 · every fact sourced</span>
+      <h1>78 cents of land on Palani's Dindigul Road side</h1>
+      <p class="sub">Kanakkampatti, Dindigul Road, Palani <span class="ta">கனக்கம்பட்டி, திண்டுக்கல் ரோடு, பழனி · 78 சென்ட் நிலம்</span></p>
+    </div>
+  </section>
+
+  <div class="keycard reveal in" id="keycard">
+    <div class="kf"><div class="k">Land area</div><div class="v">78 cents</div><div class="s">≈ 33,977 sq ft</div></div>
+    <div class="kf"><div class="k">Price per cent</div><div class="v muted">Awaiting seller</div><div class="s">Not published yet</div></div>
+    <div class="kf"><div class="k">Area</div><div class="v" style="font-size:18px">Kanakkampatti</div><div class="s">Dindigul Road, Palani</div></div>
+    <div class="kf"><div class="k">Listed</div><div class="v" style="font-size:18px">18 Dec 2026</div><div class="s">Updated 22 Dec 2026</div></div>
+    <div class="cta"><a class="btn btn-primary" href="#visit">Book a visit</a><button class="btn btn-line" data-ask="general">Ask a question</button></div>
+  </div>
+
+  <div class="ready" id="readyMobile">
+    <div class="ring" style="--p:0"><span>0%</span></div>
+    <div><h3>Passport completeness</h3><p class="readyTxt">—</p><button class="howBtn">What do the badges mean?</button></div>
+  </div>
+
+  <nav class="secnav" aria-label="Sections"><div class="in" id="secnav">
+    <a href="#overview">Overview</a><a href="#location">Location</a><a href="#checks">Documents</a><a href="#cost">Total cost</a><a href="#plan">Plan</a><a href="#faq">Questions</a><a href="#visit">Visit</a>
+  </div></nav>
+
+  <div class="layout">
+    <div class="main">
+
+      <!-- OVERVIEW -->
+      <section id="overview">
+        <div class="sec-h reveal"><div><div class="label">The facts</div><h2>What we know, and how we know it</h2><p>Nothing is filled in until it comes from the seller or a document. Tap <b>Ask</b> on anything missing and we'll get the answer.</p></div></div>
+        <div class="card facts reveal" id="facts"></div>
+        <div class="card pendbox reveal" id="pendbox"></div>
+
+        <div class="card conv reveal">
+          <div class="label" style="margin-bottom:10px">Area in every unit</div>
+          <div class="row"><input id="convIn" type="number" inputmode="decimal" value="78" min="0" aria-label="Cents"><b>cents</b></div>
+          <div class="units" id="units"></div>
+        </div>
+
+        <div style="margin-top:22px" class="reveal">
+          <div class="label" style="margin-bottom:10px">Site photos · shot list for the site visit</div>
+          <div class="shots">
+            <div class="shot"><b>Entrance &amp; approach road</b><span>Phone, eye level</span></div>
+            <div class="shot"><b>Road frontage</b><span>With tape measure</span></div>
+            <div class="shot"><b>Boundary stones</b><span>All corners, GPS-tagged</span></div>
+            <div class="shot"><b>Overview</b><span>Drone or high point</span></div>
+          </div>
+          <p class="hint">Real photos only, no AI-made land images. Added after the photo visit.</p>
+        </div>
+      </section>
+
+      <!-- LOCATION -->
+      <section id="location">
+        <div class="sec-h reveal"><div><div class="label">Location</div><h2>Where it sits in Palani</h2><p>Real satellite map with the actual road route. Drag, pinch or use + and −.</p></div></div>
+        <div class="mapbox reveal" id="mapbox" aria-label="Interactive map of Palani">
+          <div class="layers">
+            <button aria-pressed="true" data-layer="lm">Landmarks</button>
+            <button aria-pressed="true" data-layer="rd">Dindigul Road</button>
+          </div>
+          <div class="mapui"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Reset map" style="font-size:15px">⤢</button></div>
+          <div class="mapstage" id="mapstage">
+            <img src="assets/area-sat.jpg" alt="" draggable="false">
+            <svg viewBox="0 0 1200 750" width="1200" height="750">
+              <g data-g="rd"><path class="road" fill="none" stroke="#FFD25A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <text class="mlbl" x="620" y="320" style="font-size:20px">Palani – Dindigul Road</text>
+                <text class="mlbl" x="960" y="150" text-anchor="end" style="font-size:19px;fill:#FFD25A">towards Kanakkampatti →</text></g>
+              <g data-g="lm">
+                <g class="pin" data-pin="temple"><circle cx="246" cy="524.5" r="14" fill="#FF7A59" stroke="#fff" stroke-width="4"/><text class="mlbl" x="266" y="531">Murugan Temple</text></g>
+                <g class="pin" data-pin="bus"><circle cx="201.8" cy="428.8" r="14" fill="#3DDC97" stroke="#fff" stroke-width="4"/><text class="mlbl" x="222" y="466">Bus stand</text></g>
+                <g class="pin" data-pin="rail"><circle cx="259.7" cy="359.5" r="14" fill="#7CC4FF" stroke="#fff" stroke-width="4"/><text class="mlbl" x="280" y="352">Railway station</text></g>
+              </g>
+            </svg>
+          </div>
+          <div class="pinpop" id="pinpop"></div>
+          <div class="mapnote"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#F3DDB0" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Exact plot pin pending.</b> Not on the map until the seller confirms it. Shared when your visit is booked.</span></div>
+        </div>
+        <p class="hint" style="margin-top:8px">Imagery: Esri, Maxar, Earthstar Geographics · Landmarks &amp; road: © OpenStreetMap contributors</p>
+
+
+        <div class="near reveal">
+          <div class="label" style="margin-bottom:10px">Distances from the plot</div>
+          <div class="card nearbox" id="near"></div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section id="checks">
+        <div class="sec-h reveal"><div><div class="label">Documents</div><h2>Six checks before any money moves</h2><p>Each check uses Tamil Nadu's free official portals, so you can check it yourself too.</p></div></div>
+        <div class="card checks reveal" id="checkList"></div>
+        <div class="card safe reveal">
+          <h3>Safe buying rules</h3>
+          <ul>
+            <li><b>No advance before the visit.</b> Fake listings ask for "token money" to hold a plot.</li>
+            <li><b>See the originals,</b> not photocopies or WhatsApp photos.</li>
+            <li><b>The name on the patta must match</b> the seller's Aadhaar and the sale deed.</li>
+            <li><b>Get a lawyer's title check</b> before registration, even when everything here shows green.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- COST -->
+      <section id="cost">
+        <div class="sec-h reveal"><div><div class="label">Total cost</div><h2>What you'll really pay</h2><p>Land price plus Tamil Nadu stamp duty and registration, before you visit.</p></div></div>
+        <div class="card calc reveal">
+          <div class="fld"><label for="cPrice">Price per cent <span>from seller</span></label><div class="inp-pre"><input class="inp" id="cPrice" type="number" inputmode="numeric" placeholder="Enter the quoted price"></div></div>
+          <div class="fld"><label for="cCents">Cents you're buying <span id="cCentsV">78</span></label><input id="cCents" type="range" min="1" max="78" value="78"></div>
+          <div class="fld"><label for="cGv">Guideline value per cent <span>optional · TNREGINET</span></label><div class="inp-pre"><input class="inp" id="cGv" type="number" inputmode="numeric" placeholder="Govt. guideline value"></div></div>
+          <div class="two">
+            <div class="fld"><label for="cSd">Stamp duty %</label><input class="inp" id="cSd" type="number" step="0.5" value="7"></div>
+            <div class="fld"><label for="cRf">Registration %</label><input class="inp" id="cRf" type="number" step="0.5" value="2"></div>
+          </div>
+          <div class="result" id="cRes"></div>
+          <p class="hint">Duty is charged on the higher of the sale price and the guideline value. 7% stamp duty plus 2% registration follows the 2023 fee table; some guides still say 4% registration. Confirm at the Palani sub-registrar office.</p>
+          <details class="more"><summary>Bank loan EMI</summary>
+            <div class="two" style="margin-top:12px">
+              <div class="fld"><label for="eAmt">Loan amount</label><div class="inp-pre"><input class="inp" id="eAmt" type="number" inputmode="numeric" placeholder="Amount"></div></div>
+              <div class="fld"><label for="eRate">Interest % / yr</label><input class="inp" id="eRate" type="number" step="0.05" placeholder="Bank's rate"></div>
+            </div>
+            <div class="fld"><label for="eYrs">Years <span id="eYrsV">10</span></label><input id="eYrs" type="range" min="1" max="20" value="10"></div>
+            <div class="result"><div class="rl total"><span>Monthly EMI</span><b id="eOut">—</b></div></div>
+            <p class="hint">Land loans depend on the land type and approval. Ask your bank.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- PLAN -->
+      <section id="plan">
+        <div class="sec-h reveal"><div><div class="label">Plan</div><h2>What could 78 cents become?</h2><p>Area maths only. Approvals, setbacks and layout rules decide what you can actually build.</p></div></div>
+        <div class="card calc reveal">
+          <div class="fld"><label>Plot size</label><div class="chips" id="plotSizes"></div></div>
+          <div class="fld"><label for="pRoad">Kept for roads &amp; open space <span id="pRoadV">30%</span></label><input id="pRoad" type="range" min="10" max="45" value="30"></div>
+          <div class="result"><div class="rl total"><span id="pLbl">Plots of 3 cents</span><b id="pOut">—</b></div><div class="rl"><span>Usable area</span><b id="pUse">—</b></div></div>
+          <div class="plots" id="plotViz" aria-hidden="true"></div>
+          <p class="hint">Green = possible plots, beige = roads and open space. Indicative only.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="sec-h reveal"><div><div class="label">Questions</div><h2>Straight answers</h2></div></div>
+        <div class="card faq reveal">
+          <details><summary>What is the price?</summary><div class="ans">The seller hasn't published it yet. <button class="askbtn" data-ask="price">Ask for the price</button></div></details>
+          <details><summary>Is the land approved (DTCP or panchayat)?</summary><div class="ans">Not confirmed. We only mark an approval after seeing the approval document and its number. Until then it shows as pending.</div></details>
+          <details><summary>How do I check the patta myself?</summary><div class="ans">On <a href="https://eservices.tn.gov.in/" target="_blank" rel="noopener">eservices.tn.gov.in</a>, use "Verify Patta / Chitta" with the reference number printed on the seller's copy. The same site also shows whether a survey number is government (poramboke) land.</div></details>
+          <details><summary>How do I check for loans on the land?</summary><div class="ans">View the Encumbrance Certificate free on <a href="https://tnreginet.gov.in/" target="_blank" rel="noopener">tnreginet.gov.in</a>. Guides recommend checking at least 30 years of history.</div></details>
+          <details><summary>Should I pay a token advance to hold it?</summary><div class="ans">Not before you've visited, seen the original documents and checked them. This is the most common way buyers lose money.</div></details>
+          <details><summary>What will registration cost?</summary><div class="ans">Use the <a href="#cost">total-cost calculator</a> above. It applies stamp duty and registration on the higher of the price and the guideline value.</div></details>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section id="visit">
+        <div class="sec-h reveal"><div><div class="label">Site visit</div><h2>Book a visit in 30 seconds</h2><p>Three taps. The promoter confirms the slot on WhatsApp.</p></div></div>
+        <div class="card book reveal" id="book">
+          <div class="steps"><i class="on"></i><i></i><i></i></div>
+          <div class="step on" data-s="1"><h3>What's it for?</h3><p class="q">This helps us bring the right documents.</p><div class="chips" data-k="purpose"></div></div>
+          <div class="step" data-s="2"><h3>Budget and timing</h3><p class="q">Total budget, including registration.</p><div class="chips" data-k="budget"></div><p class="q" style="margin-top:16px">When do you plan to buy?</p><div class="chips" data-k="timeline"></div></div>
+          <div class="step" data-s="3"><h3>Your name and day</h3><p class="q">We'll share the exact location pin with your slot.</p>
+            <div class="fld"><label for="bName">Name</label><input class="inp" id="bName" autocomplete="name" placeholder="Your name"></div>
+            <div class="fld"><label for="bDay">Preferred day</label><input class="inp" id="bDay" type="date"></div>
+          </div>
+          <div class="step" data-s="4"><div class="done-box">
+            <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+            <h3>Request ready</h3><p class="q">Your reference <span class="code" id="bCode">—</span></p>
+            <button class="btn btn-primary" id="bWa" style="width:100%">Send on WhatsApp</button>
+            <ul class="next"><li><span>1</span>The promoter confirms your slot</li><li><span>2</span>You get the exact location pin</li><li><span>3</span>Visit with the original documents ready to see</li></ul>
+          </div></div>
+          <div class="stepnav" id="bNav"><button class="btn btn-line" id="bBack" style="display:none">Back</button><button class="btn btn-primary" id="bNext" disabled>Continue</button></div>
+        </div>
+      </section>
+
+      <section id="promoter-card" style="padding-top:26px">
+        <div class="card promo reveal">
+          <div class="avatar">N</div>
+          <div style="flex:1"><b>Listed by the promoter</b><span>Promoter name and contact appear here</span></div>
+          <button class="btn btn-line btn-sm" data-ask="general">Message</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside" aria-label="Summary">
+      <div class="stick">
+        <div class="card sumcard">
+          <div class="price">Price per cent</div>
+          <div class="pv muted">Awaiting seller</div>
+          <div class="price">78 cents · Kanakkampatti, Palani</div>
+          <a class="btn btn-primary" href="#visit">Book a site visit</a>
+          <button class="btn btn-line" data-ask="price">Ask for the price</button>
+          <ul><li><span>Passport</span><b>NP-0078</b></li><li><span>Listed</span><b>18 Dec 2026</b></li><li><span>Reel views</span><b>16.6K</b></li></ul>
+        </div>
+        <div class="ready" id="readyDesk">
+          <div class="ring" style="--p:0"><span>0%</span></div>
+          <div><h3>Passport completeness</h3><p class="readyTxt">—</p><button class="howBtn">What do the badges mean?</button></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="ft">
+    <div class="wrap">
+      <p><b>Property Passport NP-0078</b> · Sample page for demonstration. Not a live listing and not published by any promoter.</p>
+      <p>Information comes from the seller unless marked as a checked document. Always do your own legal check before paying. Demo version, not yet live.</p>
+      <p style="opacity:.7">Built on Nilam · Property Passport</p>
+    </div>
+  </footer>
+
+  <div class="mbar" id="mbar"><div class="p"><small>78 cents · Price per cent</small><b>Awaiting seller</b></div><a class="btn btn-primary btn-sm" href="#visit">Book visit</a></div>
+</div>
+
+<!-- ================= PROMOTER VIEW ================= -->
+<div id="promoter" hidden>
+  <div class="dhead"><div class="wrap">
+    <div><div class="label" style="color:#9fc0b0">Promoter · Listings dashboard</div><h1>78 cents · Kanakkampatti</h1><p>Every buyer, every question, in one place. <span class="sample">Sample data</span> except where marked real.</p></div>
+    <button class="btn btn-gold btn-sm" id="reportBtn">Seller report</button>
+  </div></div>
+  <div class="wrap dbody">
+    <div class="kpis" id="kpis"></div>
+    <div class="dgrid">
+      <div class="card panel"><h3>From Reel to visit</h3><p class="ps">Where buyers drop off for this listing</p><div class="funnel" id="funnel"></div></div>
+      <div class="card panel"><h3>What buyers are asking</h3><p class="ps">Every "Ask" tap on the passport is counted</p><div class="qbars" id="qbars"></div><div class="insight" id="insight"></div></div>
+      <div class="card panel wide"><h3>Buyer leads</h3><p class="ps">Sorted by heat: timeline and budget decide hot, warm or cold</p><div id="leads"></div></div>
+      <div class="card panel"><h3>To finish this passport</h3><p class="ps">Collect from the seller to raise completeness</p><div class="todo"><ul id="todo"></ul></div></div>
+      <div class="card panel"><h3>Your listings</h3><p class="ps">Sample listings</p><div id="listings"></div></div>
+    </div>
+    <div style="height:60px"></div>
+  </div>
+</div>
+
+<!-- sheet + toast -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   DATA · the only place listing facts live
+   status: ok (document checked) | seller (seller-stated) | pend
+   ========================================================= */
+const LISTING = { id:"NP-0078", code:"78CENT", cents:78 };
+const FACTS = [
+  {id:"area", l:"Land area", v:"78 cents", s:"seller", src:"Listing Reel, 18 Dec 2026", sub:"≈ 33,977 sq ft · ≈ 0.78 acre"},
+  {id:"loc", l:"Location", v:"Kanakkampatti, Dindigul Road, Palani", s:"seller", src:"Listing Reel caption"},
+  {id:"price", l:"Price per cent", s:"pend", q:"price"},
+  {id:"frontage", l:"Road frontage", s:"pend", q:"road frontage"},
+  {id:"road", l:"Approach road width & type", s:"pend", q:"approach road"},
+  {id:"shape", l:"Shape & dimensions", s:"pend", q:"dimensions"},
+  {id:"class", l:"Land classification (dry / wet / converted)", s:"pend", q:"land type"},
+  {id:"water", l:"Water source", s:"pend", q:"water"},
+  {id:"eb", l:"Electricity (EB) line", s:"pend", q:"electricity"},
+  {id:"use", l:"Best suited for", s:"pend", q:"suitable use"},
+];
+const CHECKS = [
+  {id:"patta", h:"Patta matches the seller", p:"Owner name and survey number agree with the official record.", s:"pend", link:["Verify on eservices.tn.gov.in","https://eservices.tn.gov.in/"]},
+  {id:"porambokku", h:"Not government land", p:"The survey number is private land, not poramboke.", s:"pend", link:["Check on eservices.tn.gov.in","https://eservices.tn.gov.in/"]},
+  {id:"ec", h:"No loans or disputes on record", p:"Encumbrance Certificate covering at least 30 years.", s:"pend", link:["View EC free on tnreginet.gov.in","https://tnreginet.gov.in/"]},
+  {id:"fmb", h:"Boundaries match the survey sketch", p:"FMB sketch compared with the boundary stones on site.", s:"pend", link:["FMB sketch on eservices.tn.gov.in","https://eservices.tn.gov.in/"]},
+  {id:"approval", h:"Approval status confirmed", p:"DTCP or panchayat approval, only with the document number.", s:"pend"},
+  {id:"gv", h:"Guideline value noted", p:"Government value for this survey number, used for duty.", s:"pend", link:["Search on tnreginet.gov.in","https://tnreginet.gov.in/"]},
+];
+const NEAR = ["Palani Murugan Temple (foothill)","Palani bus stand","Palani railway station","Dindigul Road (main road)","Nearest school","Nearest hospital"];
+const PINS = {
+  temple:{n:"Palani Murugan Temple", d:"Dhandayuthapani temple, Adivaram", x:246, y:524.5},
+  bus:{n:"Palani bus stand", d:"Start of the Dindigul Road route shown", x:201.8, y:428.8},
+  rail:{n:"Palani railway station", d:"Adivaram", x:259.7, y:359.5}
+};
+const ROAD_D = "M201.3,428.9 L200.7,435.0 L205.0,433.7 L208.7,430.0 L209.2,424.7 L219.2,428.2 L239.9,436.1 L253.9,438.5 L273.8,438.4 L278.8,438.6 L283.6,438.8 L299.2,441.7 L304.5,442.3 L309.6,442.1 L322.6,441.4 L329.9,440.9 L336.2,441.0 L343.5,440.9 L350.4,442.0 L356.0,443.5 L361.1,445.7 L367.7,447.5 L375.2,448.3 L385.1,448.0 L395.9,447.1 L402.5,446.2 L410.4,445.2 L417.5,443.6 L444.5,437.2 L453.2,436.1 L471.5,435.5 L478.3,435.3 L486.4,434.0 L501.6,431.4 L506.1,430.7 L514.1,430.1 L526.1,429.4 L531.1,428.8 L541.9,428.7 L547.7,427.7 L552.4,425.6 L560.0,423.0 L568.1,420.8 L572.9,416.9 L579.2,407.8 L587.8,395.6 L593.1,388.5 L599.8,379.7 L606.8,370.5 L610.7,365.8 L614.5,361.3 L619.5,356.4 L624.0,352.6 L631.6,346.1 L647.4,334.6 L658.8,326.2 L666.7,319.9 L678.6,308.9 L690.3,298.1 L707.2,283.3 L730.7,262.2 L737.4,255.3 L742.1,248.5 L747.0,241.5 L754.1,233.5 L762.2,225.8 L765.5,222.7 L769.3,219.1 L785.8,203.0 L797.2,201.1 L802.5,201.5 L827.1,203.6 L833.6,202.7 L851.2,197.9 L874.9,188.5 L901.7,182.2 L915.2,179.7 L944.6,178.9 L953.9,178.0 L969.6,175.1 L984.8,171.7 L993.9,171.2 L1001.7,171.4 L1019.6,172.0 L1034.2,172.5 L1043.7,173.7";
+const WHATSAPP_NUMBER = ""; // set when live
+
+/* demo state for the promoter view (sample data, labelled in UI) */
+const STATE = {
+  asks: {price:9, "approach road":4, water:3, "land type":3, dimensions:2, general:2, electricity:1, "road frontage":1, "suitable use":1},
+  leads: [
+    {name:"Senthil K.", purpose:"Plot development", budget:"₹50L – 1Cr", timeline:"1–3 months", day:"Sat", stage:"Visit booked", sample:true},
+    {name:"Priya R.", purpose:"Build a house", budget:"₹25 – 50L", timeline:"This month", day:"Sun", stage:"New", sample:true},
+    {name:"Arun M.", purpose:"Investment", budget:"Above ₹1Cr", timeline:"Just exploring", day:"—", stage:"Contacted", sample:true},
+    {name:"Kavitha S.", purpose:"Farm / farmhouse", budget:"₹25 – 50L", timeline:"1–3 months", day:"Mon", stage:"Contacted", sample:true},
+  ],
+  passportViews: 412, brochure: 38
+};
+
+/* ========================================================= helpers */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const inr = n => isFinite(n) && n>0 ? "₹" + Math.round(n).toLocaleString("en-IN") : "—";
+const lakh = n => !isFinite(n)||n<=0 ? "—" : n>=1e7 ? "₹"+(n/1e7).toFixed(2)+" Cr" : n>=1e5 ? "₹"+(n/1e5).toFixed(2)+" L" : inr(n);
+const ST = {ok:["ok","Document checked"], seller:["seller","Seller-stated"], pend:["pend","Pending"]};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3200)}
+function openSheet(html){$("#sheetBody").innerHTML=html;$("#scrim").classList.add("show");$("#sheet").classList.add("show")}
+function closeSheet(){$("#scrim").classList.remove("show");$("#sheet").classList.remove("show");const v=$("#sheet video");if(v)v.pause()}
+$("#scrim").onclick=closeSheet;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function wa(msg){ if(WHATSAPP_NUMBER){window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")} else toast("Demo: in the live version this opens WhatsApp to the promoter with: “"+msg.split("\n")[0]+"…”"); }
+
+/* ========================================================= roads */
+$$(".road").forEach(p=>p.setAttribute("d",ROAD_D));
+
+
+/* hero map framing: keep landmarks + road start in view on any screen */
+function frameHero(){const svg=$("#heroMap"), w=svg.clientWidth, h=svg.clientHeight; if(!w||!h)return;
+  const R = w<720 ? [150,320,470,580] : [140,150,1080,610]; const a=w/h;
+  let vw=Math.max(R[2]-R[0],(R[3]-R[1])*a), vh=vw/a; if(vh>750){vh=750;vw=vh*a} if(vw>1200){vw=1200;vh=vw/a}
+  let x=(R[0]+R[2])/2-vw/2, y=(R[1]+R[3])/2-vh/2; x=Math.max(0,Math.min(1200-vw,x)); y=Math.max(0,Math.min(750-vh,y));
+  svg.setAttribute("viewBox",`${x} ${y} ${vw} ${vh}`); const k=vw/w; $$(".hl").forEach(t=>t.style.fontSize=(15*k)+"px");
+  $$(".hl").forEach(t=>t.style.strokeWidth=(4*k)+"px");}
+frameHero(); addEventListener("resize",frameHero);
+
+/* ========================================================= facts */
+function renderFacts(){
+  const known=FACTS.filter(f=>f.s!=="pend"), pend=FACTS.filter(f=>f.s==="pend");
+  $("#facts").innerHTML = known.map(f=>{const [c,t]=ST[f.s];
+    return `<div class="fact"><div class="fl">${f.l}</div><div class="fv">${f.v}</div>${f.sub?`<div class="fs">${f.sub}</div>`:""}${f.src?`<div class="fs">Source: ${f.src}</div>`:""}<div class="side"><span class="st ${c}">${t}</span></div></div>`}).join("");
+  $("#pendbox").innerHTML = pend.length ? `<div class="ph"><span class="num">${pend.length}</span><div><b>${pend.length} details awaiting the seller</b><span>Tap any detail to ask. This page updates when the seller replies, and the badge changes.</span></div></div>
+    <div class="pchips">${pend.map(f=>`<button class="pchip" data-ask="${f.q}">${f.l}</button>`).join("")}</div>
+    <button class="btn btn-line" style="width:100%" id="askAll">Ask for all ${pend.length} details</button>` : "";
+  const aa=$("#askAll"); if(aa) aa.onclick=()=>{pend.forEach(f=>STATE.asks[f.q]=(STATE.asks[f.q]||0)+1); $$(".pchip").forEach(c=>c.classList.add("done")); wa(`Hi, about ${LISTING.code} (78 cents, Kanakkampatti): please share the price, road frontage and width, dimensions, land type, water, EB and suitable use.`)};
+  $("#near").innerHTML = `<span class="st pend">Pending</span><div class="nl">${NEAR.map(n=>`<span>${n}</span>`).join("")}</div><p class="hint" style="margin-top:12px">Real drive times from Google Maps, measured once the seller confirms the plot pin. Straight-line guesses aren't used.</p>`;
+  $("#checkList").innerHTML = CHECKS.map(c=>{const [k,t]=ST[c.s];return `<div class="check"><span class="n"></span><h4>${c.h}</h4><p>${c.p}</p><div class="meta"><span class="st ${k}">${t}</span>${c.link?`<a href="${c.link[1]}" target="_blank" rel="noopener">${c.link[0]} ↗</a>`:""}</div></div>`}).join("");
+  // completeness
+  const all=[...FACTS,...CHECKS], pts=all.reduce((a,f)=>a+(f.s==="ok"?1:f.s==="seller"?.5:0),0), pct=Math.round(pts/all.length*100);
+  const onfile = all.filter(f=>f.s!=="pend").length;
+  $$(".ring").forEach(r=>{r.style.setProperty("--p",pct);r.querySelector("span").textContent=pct+"%"});
+  $$(".readyTxt").forEach(e=>e.textContent=`${onfile} of ${all.length} facts on file · ${all.length-onfile} awaiting the seller`);
+}
+renderFacts();
+
+/* badge explanation */
+$$(".howBtn").forEach(b=>b.onclick=()=>openSheet(`<h3>How to read this passport</h3><p style="color:var(--ink-600);margin:0 0 6px">Every fact carries one of three badges, so you always know how much to trust it.</p>
+ <div class="lvl"><span class="st ok">Document checked</span><p>The promoter has seen the original document and matched it with the official portal.</p></div>
+ <div class="lvl"><span class="st seller">Seller-stated</span><p>The seller says so, but no document has been checked yet.</p></div>
+ <div class="lvl"><span class="st pend">Pending</span><p>Not known yet. We never fill in a guess. Tap Ask and we'll get it from the seller.</p></div>
+ <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="closeSheet()">Got it</button>`));
+
+/* ask buttons (delegated) */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ask]"); if(!b) return;
+  const q=b.dataset.ask; STATE.asks[q]=(STATE.asks[q]||0)+1;
+  if(b.classList.contains("askbtn")){b.textContent="Asked ✓";b.classList.add("done")} if(b.classList.contains("pchip"))b.classList.add("done");
+  const msg = q==="general" ? `Hi, I have a question about ${LISTING.code} (78 cents, Kanakkampatti).` : `Hi, about ${LISTING.code} (78 cents, Kanakkampatti): can you share the ${q}?`;
+  wa(msg);
+});
+
+/* share */
+$("#shareBtn").onclick=async()=>{const d={title:"78 cents · Kanakkampatti, Palani",text:"Property Passport NP-0078",url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);toast("Link copied")}}catch(_){}};
+
+/* ========================================================= converter */
+function conv(){const c=+$("#convIn").value||0, sqft=c*435.6;
+  const u=[[sqft.toLocaleString("en-IN",{maximumFractionDigits:0}),"sq ft"],[(sqft/2400).toFixed(2),"grounds (2,400 sq ft)"],[(c/100).toFixed(2),"acres"],[(sqft*0.092903).toLocaleString("en-IN",{maximumFractionDigits:0}),"sq metres"]];
+  $("#units").innerHTML=u.map(x=>`<div class="unit"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
+$("#convIn").oninput=conv; conv();
+
+/* ========================================================= cost calc */
+function cost(){
+  const p=+$("#cPrice").value, c=+$("#cCents").value, g=+$("#cGv").value, sd=+$("#cSd").value, rf=+$("#cRf").value;
+  $("#cCentsV").textContent=c+" cents";
+  const land=p*c, basis=Math.max(p||0,g||0)*c, duty=basis*sd/100, reg=basis*rf/100, tot=land+duty+reg;
+  $("#cRes").innerHTML = p ? `<div class="rl"><span>Land price</span><b>${lakh(land)}</b></div><div class="rl"><span>Stamp duty (${sd}%)</span><b>${lakh(duty)}</b></div><div class="rl"><span>Registration (${rf}%)</span><b>${lakh(reg)}</b></div><div class="rl total"><span>Total to budget</span><b>${lakh(tot)}</b></div><div class="rl"><span>Effective per cent</span><b>${inr(tot/c)}</b></div>`
+    : `<div class="rl" style="color:var(--ink-400)"><span>Enter the quoted price per cent to see the full cost.</span></div><div class="rl" style="padding-top:4px"><button class="askbtn" data-ask="price">Ask for the price</button></div>`;
+  const L=+$("#eAmt").value, r=(+$("#eRate").value)/1200, n=(+$("#eYrs").value)*12; $("#eYrsV").textContent=$("#eYrs").value+" years";
+  $("#eOut").textContent = L&&r&&n ? inr(L*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)) : "—";
+}
+["#cPrice","#cCents","#cGv","#cSd","#cRf","#eAmt","#eRate","#eYrs"].forEach(s=>$(s).addEventListener("input",cost)); cost();
+
+/* ========================================================= plot planner */
+let plotSize=3;
+$("#plotSizes").innerHTML=[1.5,2,2.5,3,5].map(v=>`<button class="chip" aria-pressed="${v===3}" data-ps="${v}">${v} cents</button>`).join("");
+$("#plotSizes").onclick=e=>{const b=e.target.closest("[data-ps]");if(!b)return;plotSize=+b.dataset.ps;$$("#plotSizes .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));plan()};
+function plan(){const r=+$("#pRoad").value, use=LISTING.cents*(1-r/100), n=Math.floor(use/plotSize);
+  $("#pRoadV").textContent=r+"%"; $("#pOut").textContent=n?`≈ ${n}`:"—"; $("#pLbl").textContent=`Plots of ${plotSize} cents`; $("#pUse").textContent=use.toFixed(1)+" of 78 cents";
+  const roadCells=Math.round((LISTING.cents/plotSize)-n); let h=""; for(let i=0;i<n;i++)h+=`<i style="animation-delay:${i*12}ms"></i>`; for(let i=0;i<Math.max(0,roadCells);i++)h+=`<i class="road" style="animation-delay:${(n+i)*12}ms"></i>`; $("#plotViz").innerHTML=h}
+$("#pRoad").oninput=plan; plan();
+
+/* ========================================================= map (pan / zoom) */
+(function(){
+  const box=$("#mapbox"), st=$("#mapstage"), pop=$("#pinpop"); let s=1,x=0,y=0,min=.5;
+  function fit(){const w=box.clientWidth,h=box.clientHeight; min=Math.max(w/1200,h/750); s=Math.max(min, w<560 ? 0.95 : Math.min(1.1,w/880)); x=w/2-(w<560?330:600)*s; y=h/2-(w<560?420:380)*s; clamp(); apply()}
+  function clamp(){const w=box.clientWidth,h=box.clientHeight; x=Math.min(0,Math.max(w-1200*s,x)); y=Math.min(0,Math.max(h-750*s,y))}
+  function apply(){st.style.transform=`translate(${x}px,${y}px) scale(${s})`; pop.classList.remove("show")}
+  function zoomAt(f,cx,cy){const ns=Math.max(min,Math.min(3,s*f)); x=cx-(cx-x)*ns/s; y=cy-(cy-y)*ns/s; s=ns; clamp(); st.style.transition="transform .25s var(--ease)"; apply(); setTimeout(()=>st.style.transition="",260)}
+  $("#zin").onclick=()=>zoomAt(1.4,box.clientWidth/2,box.clientHeight/2);
+  $("#zout").onclick=()=>zoomAt(1/1.4,box.clientWidth/2,box.clientHeight/2);
+  $("#zfit").onclick=()=>{st.style.transition="transform .3s var(--ease)";fit();setTimeout(()=>st.style.transition="",320)};
+  box.addEventListener("wheel",e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  const pts=new Map(); let last=null, lastDist=0, moved=false;
+  box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return; box.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); last={x:e.clientX,y:e.clientY}; moved=false; box.classList.add("drag")});
+  box.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), r=box.getBoundingClientRect(); if(lastDist){zoomAtNoAnim(d/lastDist,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)} lastDist=d; moved=true; return}
+    const dx=e.clientX-last.x, dy=e.clientY-last.y; if(Math.abs(dx)+Math.abs(dy)>3)moved=true; x+=dx; y+=dy; last={x:e.clientX,y:e.clientY}; clamp(); apply()});
+  function zoomAtNoAnim(f,cx,cy){const ns=Math.max(min,Math.min(3,s*f)); x=cx-(cx-x)*ns/s; y=cy-(cy-y)*ns/s; s=ns; clamp(); apply()}
+  const end=e=>{pts.delete(e.pointerId); if(pts.size<2)lastDist=0; if(!pts.size)box.classList.remove("drag");
+    if(!moved && e.type==="pointerup"){const el=document.elementFromPoint(e.clientX,e.clientY), pin=el&&el.closest(".pin"); if(pin){const p=PINS[pin.dataset.pin], r=box.getBoundingClientRect(); pop.innerHTML=`<b>${p.n}</b>${p.d}<br><span style="color:var(--pend)">Distance from plot: after pin is confirmed</span>`; pop.style.left=(x+p.x*s)+"px"; pop.style.top=(y+p.y*s)+"px"; pop.classList.add("show")}}};
+  box.addEventListener("pointerup",end); box.addEventListener("pointercancel",end);
+  $$(".layers button").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",on); st.querySelector(`[data-g="${b.dataset.layer}"]`).style.display=on?"":"none"});
+  window.addEventListener("resize",fit); fit(); window._mapFit=fit;
+})();
+
+/* film */
+if($("#filmBtn"))$("#filmBtn").onclick=()=>openSheet(`<div class="filmmodal"><h3>Area film · 15 s</h3><p style="color:var(--ink-600);margin:0 0 12px">Real satellite imagery, landmark positions and road route. The plot pin is added once the seller confirms it.</p><video src="assets/area-film.mp4" poster="assets/area-film-poster.jpg" controls autoplay muted playsinline></video></div>`);
+
+/* ========================================================= booking */
+const OPTS={purpose:["Build a house","Investment","Plot development","Farm / farmhouse","Commercial"],budget:["Below ₹25L","₹25 – 50L","₹50L – 1Cr","Above ₹1Cr"],timeline:["This month","1–3 months","Just exploring"]};
+const B={step:1,purpose:null,budget:null,timeline:null};
+$$("#book .chips[data-k]").forEach(c=>{const k=c.dataset.k;c.innerHTML=OPTS[k].map(o=>`<button class="chip" aria-pressed="false">${o}</button>`).join("");
+  c.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;B[k]=b.textContent;$$(`#book .chips[data-k=${k}] .chip`).forEach(x=>x.setAttribute("aria-pressed",x===b));valid()}});
+function valid(){const ok=B.step===1?!!B.purpose:B.step===2?!!(B.budget&&B.timeline):B.step===3?$("#bName").value.trim().length>1:true;$("#bNext").disabled=!ok}
+$("#bName").oninput=valid;
+function go(n){B.step=n;$$("#book .step").forEach(s=>s.classList.toggle("on",+s.dataset.s===n));$$("#book .steps i").forEach((i,k)=>i.classList.toggle("on",k<Math.min(n,3)));$("#bBack").style.display=n>1&&n<4?"":"none";$("#bNav").style.display=n===4?"none":"";$("#bNext").textContent=n===3?"Request visit":"Continue";valid()}
+$("#bBack").onclick=()=>go(B.step-1);
+$("#bNext").onclick=()=>{if(B.step<3)return go(B.step+1);
+  const name=$("#bName").value.trim(), day=$("#bDay").value;
+  const code="78C-"+(name.slice(0,3).toUpperCase()+(STATE.leads.length+101));
+  $("#bCode").textContent=code;
+  STATE.leads.unshift({name, purpose:B.purpose, budget:B.budget, timeline:B.timeline, day: day? new Date(day).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}):"Flexible", stage:"New", live:true, code});
+  B.msg=`${LISTING.code} site visit request (${code})\nName: ${name}\nPurpose: ${B.purpose}\nBudget: ${B.budget}\nTimeline: ${B.timeline}\nPreferred day: ${day||"Flexible"}`;
+  go(4); toast("Visit request saved. Switch to Promoter view to see it arrive.");
+};
+$("#bWa").onclick=()=>wa(B.msg);
+
+/* ========================================================= UI chrome */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});
+$$(".reveal").forEach(el=>io.observe(el));
+function revealVisible(){$$(".reveal:not(.in)").forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*1.05)el.classList.add("in")})}
+addEventListener("scroll",revealVisible,{passive:true});setTimeout(revealVisible,400);
+const secs=$$(".main > section[id]"), links=$$("#secnav a");
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})})}}),{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>so.observe(s));
+const kc=$("#keycard"); let pastKey=false, atVisit=false; const mb=()=>$("#mbar").classList.toggle("show",pastKey&&!atVisit);
+new IntersectionObserver(([e])=>{pastKey=!e.isIntersecting && e.boundingClientRect.top<0; mb()}).observe(kc);
+new IntersectionObserver(([e])=>{atVisit=e.isIntersecting; mb()},{rootMargin:"0px 0px -20% 0px"}).observe($("#visit"));
+
+/* ========================================================= PROMOTER VIEW */
+function heat(l){const t=l.timeline==="This month"?2:l.timeline==="1–3 months"?1:0, b=(l.budget==="₹50L – 1Cr"||l.budget==="Above ₹1Cr")?1:0, s=t+b; return s>=2?"hot":s===1?"warm":"cold"}
+function renderPromoter(){
+  const leads=STATE.leads, visits=leads.filter(l=>l.stage==="Visit booked").length, asksTotal=Object.values(STATE.asks).reduce((a,b)=>a+b,0);
+  const enq=leads.length+asksTotal, qual=leads.filter(l=>heat(l)!=="cold").length;
+  $("#kpis").innerHTML=[
+    ["Reel views","16.6K","Sample",true],
+    ["Passport visits",STATE.passportViews,"Sample"],
+    ["Enquiries",enq,"Asks + visit requests"],
+    ["Qualified leads",qual,"Hot or warm"],
+    ["Visits booked",visits,"This listing"]
+  ].map(k=>`<div class="card kpi ${k[3]?"real":""}"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
+  const F=[["Reel views",16600],["Passport visits",STATE.passportViews],["Enquiries",enq],["Qualified",qual],["Visits booked",visits]];
+  const mx=Math.log10(F[0][1]);
+  $("#funnel").innerHTML=F.map(f=>`<div class="fr"><span>${f[0]}</span><div class="bar"><i style="width:${Math.max(3,Math.log10(Math.max(f[1],1))/mx*100)}%"></i></div><b>${f[1]>=1000?(f[1]/1000).toFixed(1)+"K":f[1]}</b></div>`).join("")+`<p class="hint">Log scale. All figures are sample data in this demo.</p>`;
+  const qs=Object.entries(STATE.asks).sort((a,b)=>b[1]-a[1]).slice(0,6), qmax=qs[0][1];
+  $("#qbars").innerHTML=qs.map(([q,n])=>`<div class="qr"><div><span>${q==="general"?"General questions":q[0].toUpperCase()+q.slice(1)}</span><b>${n}</b></div><div class="bar"><i style="width:${n/qmax*100}%"></i></div></div>`).join("");
+  $("#insight").innerHTML=`<b>Tell the seller:</b> ${qs[0][1]} buyers asked about the <b>${qs[0][0]}</b>. Publishing it should cut repeat calls and bring better-qualified enquiries.`;
+  const order={hot:0,warm:1,cold:2};
+  $("#leads").innerHTML=[...leads].sort((a,b)=>(b.live?1:0)-(a.live?1:0)||order[heat(a)]-order[heat(b)]).map((l,i)=>{const h=heat(l);return `<div class="lead"><div><div class="nm">${l.name} <span class="heat ${h}">${h.toUpperCase()}</span>${l.live?'<span class="newtag">NEW · just now</span>':'<span class="sample" style="font-size:10px;padding:1px 6px">Sample</span>'}</div><div class="dt">${l.purpose} · ${l.budget} · ${l.timeline}</div><div class="qq">Preferred visit: ${l.day}${l.code?" · Ref "+l.code:""}</div></div><div class="acts"><select aria-label="Stage">${["New","Contacted","Visit booked","Visited","Negotiating","Closed","Lost"].map(s=>`<option ${s===l.stage?"selected":""}>${s}</option>`).join("")}</select><button class="askbtn" onclick="toast('Demo: opens WhatsApp chat with ${l.name}')">WhatsApp</button></div></div>`}).join("");
+  $$("#leads select").forEach((sel,i)=>sel.onchange=()=>{const sorted=[...leads].sort((a,b)=>(b.live?1:0)-(a.live?1:0)||order[heat(a)]-order[heat(b)]);sorted[i].stage=sel.value;renderPromoter()});
+  const pend=[...FACTS,...CHECKS].filter(f=>f.s==="pend");
+  $("#todo").innerHTML=pend.map(f=>`<li><input type="checkbox" aria-label="done"><span>${f.l||f.h}${f.link?' <span style="color:var(--ink-400);font-size:12.5px">· check on portal</span>':""}</span></li>`).join("");
+  $("#listings").innerHTML=[["78 Cent Land For Sale","Kanakkampatti, Dindigul Rd · 16.6K views",6],["3BHK House in 3 Cents","Sample listing",0],["Shop for rent","Sample listing",0]].map(l=>`<div class="listing"><div><b>${l[0]}</b><small>${l[1]}</small></div><div style="text-align:right"><small>${l[2]?"Passport "+l[2]+"%":"No passport yet"}</small><div class="minibar"><i style="width:${l[2]}%"></i></div></div></div>`).join("")+`<p class="hint">Sample listings for this demo.</p>`;
+}
+$("#reportBtn").onclick=()=>{const leads=STATE.leads,asks=Object.values(STATE.asks).reduce((a,b)=>a+b,0);
+  openSheet(`<div id="reportPrint" class="report"><div class="rh"><div><div class="label">Seller report · week ending 22 Dec 2026</div><h3 style="margin:4px 0 0">78 cents · Kanakkampatti</h3></div><span class="sample">Sample</span></div>
+  <p style="color:var(--ink-600);margin:0">Prepared by the promoter for the property owner.</p>
+  <table><tr><td>Instagram Reel views </td><td>16,600</td></tr><tr><td>Reel shares </td><td>125</td></tr><tr><td>Passport page visits</td><td>${STATE.passportViews}</td></tr><tr><td>Buyer questions asked</td><td>${asks}</td></tr><tr><td>Visit requests</td><td>${leads.length}</td></tr><tr><td>Hot / warm buyers</td><td>${leads.filter(l=>heat(l)!=="cold").length}</td></tr><tr><td>Visits booked</td><td>${leads.filter(l=>l.stage==="Visit booked").length}</td></tr></table>
+  <p><b>Most asked:</b> ${Object.entries(STATE.asks).sort((a,b)=>b[1]-a[1])[0][0]}. <b>Recommendation:</b> publish it on the passport to get better-qualified buyers and fewer repeat calls.</p>
+  <p style="font-size:12px;color:var(--ink-400)">Buyer names stay with the promoter until a visit is confirmed.</p>
+  <div style="display:flex;gap:10px;margin-top:14px"><button class="btn btn-primary" style="flex:1" onclick="closeSheet()">Close</button></div></div>`)};
+
+/* ========================================================= view switch */
+function view(v){const promo=v==="promo";$("#buyer").hidden=promo;$("#promoter").hidden=!promo;$("#vBuyer").setAttribute("aria-pressed",!promo);$("#vPromo").setAttribute("aria-pressed",promo);if(promo)renderPromoter();else setTimeout(()=>window._mapFit&&window._mapFit(),30);window.scrollTo({top:0})}
+$("#vBuyer").onclick=()=>view("buyer"); $("#vPromo").onclick=()=>view("promo");
+</script>
+</body>
+</html>
